@@ -73,7 +73,7 @@ details p{margin-top:16px}
 .laptop{position:relative;width:90%;transform:rotateY(14deg) rotateX(24deg);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
 .scene.in .laptop{transform:rotateY(7deg) rotateX(4deg)}.scene:hover .laptop{transform:none}
 .screen{aspect-ratio:16/10;overflow:hidden;background:#fff;border:12px solid #17121f;border-radius:20px 20px 0 0;container-type:size}
-.screen img{width:100%;display:block;animation:pan 14s ease-in-out forwards}
+.screen img{width:100%;display:block;animation:pan 14s ease-in-out infinite alternate}
 @keyframes pan{0%,10%{transform:none}90%,100%{transform:translateY(min(0px,calc(100cqh - 100%)))}}
 .base{height:18px;margin:0 -5%;background:linear-gradient(#e3e0ea,#8d879c);border-radius:2px 2px 20px 20px;box-shadow:0 30px 40px -12px #35165c88}
 .phone{position:absolute;right:0;bottom:-30px;width:21%;aspect-ratio:9/19;border-width:6px;border-radius:24px;box-shadow:0 24px 40px #0006;animation:float 5s ease-in-out infinite}
@@ -126,7 +126,6 @@ h2,h3,summary{overflow-wrap:anywhere}summary{gap:16px}
 <body>
 <div id="progress"></div>
 <nav><a class="d" href="#top">Fanilo Raolimasy</a><a href="#travaux">Travaux</a><a href="#expertises">Expertises</a><a href="#apropos">À propos</a><a href="#contact">Contact</a></nav>
-
 <header id="top">
 <div>
 <p>Stratégie 360°, branding et media building, à Antananarivo</p>
@@ -139,9 +138,7 @@ h2,h3,summary{overflow-wrap:anywhere}summary{gap:16px}
 <svg class="badge" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#cb4a34"/><path id="o" d="M50 14a36 36 0 1 1-.1 0" fill="none"/><text fill="#f2ede5" font-size="9" font-weight="700"><textPath href="#o" textLength="222">STRATÉGIE · BRANDING · MÉDIA · 360° ·</textPath></text></svg>
 </div>
 </header>
-
 <div class="marquee" aria-hidden="true"><div class="track" data-loop><span class="d">Identité visuelle ✦ Direction artistique ✦ Naming ✦ Stratégie éditoriale ✦ SEO ✦ Email marketing ✦</span></div></div>
-
 <section id="apropos">
 <p>Consultant senior en stratégie digitale, branding et média</p>
 <h2 class="rv">Créer des identités <em>fortes</em>, poser des directions artistiques <em>mémorables</em> et bâtir des écosystèmes média à fort <em>engagement</em>.</h2>
@@ -151,7 +148,6 @@ h2,h3,summary{overflow-wrap:anywhere}summary{gap:16px}
 <div class="rv"><h3>Convertir</h3><p>Des sites, landing pages et newsletters qui transforment l’attention en résultats.</p></div>
 </div>
 </section>
-
 <section id="expertises">
 <h2 class="rv">Stratégie 360°</h2>
 <details open><summary class="d">Branding et identité</summary><p>Naming, logo, palette, typographies et charte graphique, jusqu’au dernier support imprimé.</p></details>
@@ -159,7 +155,6 @@ h2,h3,summary{overflow-wrap:anywhere}summary{gap:16px}
 <details><summary class="d">Brand content et vidéo</summary><p>Creative design, reels, storytelling et campagnes social media.</p></details>
 <details><summary class="d">Éditorial, SEO et emailing</summary><p>Rédaction web, optimisation SEO et newsletters B2B et B2C avec Brevo. <a href="https://omagazine.fr/author/fanilo-raolimasy/" target="_blank" rel="noopener">Lire mes articles sur Omagazine</a></p></details>
 </section>
-
 <div id="travaux">
 <section id="mirage">
 <img class="logo" data-img="Logo Mirage blanc sans fond" alt="Logo Mirage">
@@ -172,7 +167,6 @@ h2,h3,summary{overflow-wrap:anywhere}summary{gap:16px}
 <h3>La marque en situation</h3>
 <div class="show" data-list="Mockup carte visite Mirage|Mockup blocnote Mirage|Mockup polo Mirage|Mockup casquette Mirage|Mockup sac Mirage|Mockup rollup Mirage"></div>
 </section>
-
 <section id="zoomeo">
 <img class="logo" data-img="Logo Zoomeo blanc sans fond" alt="Logo Zoomeo">
 <h2 class="rv">Zoomeo, le magazine people de Madagascar</h2>
@@ -193,7 +187,6 @@ h2,h3,summary{overflow-wrap:anywhere}summary{gap:16px}
 <div class="cols2"><div><span>98 k</span><i data-h="69"></i>Avril, 1er mois</div><div><span>142 k</span><i data-h="100"></i>Mai, 2e mois</div></div></div>
 </div>
 </section>
-
 <section id="bmoi">
 <h2 class="rv">BMOI, la banque qui parle à son public</h2>
 <a class="btn" href="https://www.bmoi.mg/" target="_blank" rel="noopener">Visiter bmoi.mg</a>
@@ -216,13 +209,11 @@ h2,h3,summary{overflow-wrap:anywhere}summary{gap:16px}
 <h3>Social media</h3>
 <div class="show" data-list="exemple visuel social media bmoi 1|exemple visuel social media bmoi 2|exemple visuel social media bmoi 3|exemple visuel social media bmoi 4"></div>
 </section>
-
 <section id="reels">
 <h2 class="rv">Reels et <em>storytelling</em></h2>
 <div class="show reels" id="videos"></div>
 </section>
 </div>
-
 <footer id="contact">
 <div>
 <h2>Votre marque a une histoire.</h2>
@@ -242,7 +233,6 @@ h2,h3,summary{overflow-wrap:anywhere}summary{gap:16px}
 </form>
 </footer>
 <dialog onclick="this.close()"><img alt=""></dialog>
-
 <script>
 const $=s=>document.querySelectorAll(s),dlg=document.querySelector('dialog'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function load(el,base,exts){let i=0;el.onerror=()=>{if(++i<exts.length)el.src=base+exts[i]};el.src=base+exts[0]}
