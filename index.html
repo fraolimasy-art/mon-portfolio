@@ -73,7 +73,7 @@ details p{margin-top:16px}
 .laptop{position:relative;width:90%;transform:rotateY(14deg) rotateX(24deg);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
 .scene.in .laptop{transform:rotateY(7deg) rotateX(4deg)}.scene:hover .laptop{transform:none}
 .screen{aspect-ratio:16/10;overflow:hidden;background:#fff;border:12px solid #17121f;border-radius:20px 20px 0 0;container-type:size}
-.screen img{width:100%;display:block;animation:pan 14s ease-in-out infinite alternate}
+.screen img{width:100%;display:block;animation:pan 14s ease-in-out forwards}
 @keyframes pan{0%,10%{transform:none}90%,100%{transform:translateY(min(0px,calc(100cqh - 100%)))}}
 .base{height:18px;margin:0 -5%;background:linear-gradient(#e3e0ea,#8d879c);border-radius:2px 2px 20px 20px;box-shadow:0 30px 40px -12px #35165c88}
 .phone{position:absolute;right:0;bottom:-30px;width:21%;aspect-ratio:9/19;border-width:6px;border-radius:24px;box-shadow:0 24px 40px #0006;animation:float 5s ease-in-out infinite}
@@ -201,7 +201,6 @@ h2,h3,summary{overflow-wrap:anywhere}summary{gap:16px}
 <p>Pilotage global : arborescence, intégration WordPress, webmastering et SEO.</p>
 <div class="scene rv">
 <div class="laptop"><div class="screen"><img data-img="Screenshot page accueil site bmoi" alt="Page d’accueil du site BMOI"></div><div class="base"></div></div>
-<div class="screen phone"><img data-img="Screenshot page accueil site bmoi" alt=""></div>
 <span class="chip" style="left:-2%;top:8%">UX/UI repensé</span><span class="chip" style="left:2%;bottom:6%;animation-delay:-3s">SEO optimisé</span>
 </div>
 <h3>Landing page</h3>
