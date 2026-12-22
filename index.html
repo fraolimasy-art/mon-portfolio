@@ -72,9 +72,8 @@ details p{margin-top:16px}
 .scene::before{content:'';position:absolute;inset:-6% 4%;border-radius:50%;background:radial-gradient(#8b4fd6aa,#ef7d0055 45%,transparent 70%);filter:blur(30px)}
 .laptop{position:relative;width:90%;transform:rotateY(14deg) rotateX(24deg);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
 .scene.in .laptop{transform:rotateY(7deg) rotateX(4deg)}.scene:hover .laptop{transform:none}
-.screen{aspect-ratio:16/10;overflow:hidden;background:#fff;border:12px solid #17121f;border-radius:20px 20px 0 0;container-type:size}
-.screen img{width:100%;display:block;animation:pan 14s ease-in-out infinite alternate}
-@keyframes pan{0%,10%{transform:none}90%,100%{transform:translateY(min(0px,calc(100cqh - 100%)))}}
+.screen{aspect-ratio:16/10;overflow:hidden;background:#fff;border:12px solid #17121f;border-radius:20px 20px 0 0}
+.screen img{width:100%;display:block;will-change:transform}
 .base{height:18px;margin:0 -5%;background:linear-gradient(#e3e0ea,#8d879c);border-radius:2px 2px 20px 20px;box-shadow:0 30px 40px -12px #35165c88}
 .chip{position:absolute;background:#fff;color:#35165c;border-radius:14px;padding:10px 18px;font-weight:600;box-shadow:0 14px 30px #35165c40;animation:float 6s ease-in-out infinite}
 @keyframes float{50%{translate:0 -14px}}
@@ -247,6 +246,23 @@ const $=s=>document.querySelectorAll(s),dlg=document.querySelector('dialog'),cal
 function load(el,base,exts){let i=0;el.onerror=()=>{if(++i<exts.length)el.src=base+exts[i]};el.src=base+exts[0]}
 const img=(e,n)=>load(e,'assets/images/'+encodeURIComponent(n),['.png','.jpg','.jpeg','.webp','.PNG','.JPG']);
 $('[data-img]').forEach(e=>img(e,e.dataset.img));
+// Défilement automatique garanti pour l'écran du PC BMOI
+document.querySelectorAll('.screen img').forEach(el=>{
+let anim=null;
+const start=()=>{
+if(calm)return;
+if(anim)anim.cancel();
+const dist=el.parentElement.clientHeight-el.offsetHeight;
+if(dist<0){
+anim=el.animate(
+[{transform:'translateY(0px)'},{transform:`translateY(${dist}px)`}],
+{duration:12000,iterations:Infinity,direction:'alternate',easing:'ease-in-out'}
+);
+}
+};
+el.complete?start():el.addEventListener('load',start);
+addEventListener('resize',start,{passive:true});
+});
 function zoom(src){dlg.firstChild.src=src;dlg.showModal()}
 function show(box,items){
 const make=(t,c)=>{const e=document.createElement(t);e.className=c;return e};
