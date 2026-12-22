@@ -130,7 +130,7 @@ h2,h3,summary{overflow-wrap:anywhere}summary{gap:16px}
 <p>Brand Building · Direction de marque · Media — Remote &amp; International</p>
 <h1><span><b>Fanilo</b></span><span><b>Raolimasy<i>.</i></b></span></h1>
 <p class="lead">Rigueur bancaire, instinct <em>pop culture</em>. Je bâtis des marques qu’on reconnaît du premier regard, des écosystèmes qu’on suit et des récits qui font agir.</p>
-<a class="btn on" href="#travaux">Voir les travaux</a><a class="btn" href="https://wa.me/261320727589" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+<a class="btn on" href="#travaux">Voir les travaux</a><a class="btn" href="mailto:fraolimasy@gmail.com">Écrire par e-mail</a>
 </div>
 <div class="photo">
 <img data-img="portrait-fanilo" alt="Portrait de Fanilo Raolimasy">
@@ -225,10 +225,12 @@ h2,h3,summary{overflow-wrap:anywhere}summary{gap:16px}
 <div>
 <h2>Votre marque a une histoire.</h2>
 <p class="s">Faisons en sorte que tout le monde la raconte.</p>
-<p><a href="mailto:fraolimasy@gmail.com">fraolimasy@gmail.com</a><br><a href="https://wa.me/261320727589" target="_blank" rel="noopener">WhatsApp : +261 32 07 275 89</a></p>
+<p><a href="mailto:fraolimasy@gmail.com">fraolimasy@gmail.com</a></p>
 </div>
-<form name="contact" method="POST" data-netlify="true">
-<input type="hidden" name="form-name" value="contact">
+<form name="contact" action="https://formsubmit.co/ajax/fraolimasy@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="Nouveau message — Portfolio Fanilo Raolimasy">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
 <input type="hidden" name="besoin" value="Création de marque">
 <div id="needs"></div>
 <input name="nom" placeholder="Nom et prénom" aria-label="Nom et prénom" required>
@@ -291,9 +293,12 @@ addEventListener('scroll',()=>progress.style.width=scrollY/(document.body.scroll
 const form=document.forms.contact;
 ['Création de marque','Refonte / Identité','Media & Brand content','Site web & UX/UI','Landing page','Autre'].forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.className='btn'+(i?'':' on');b.textContent=n;b.setAttribute('aria-pressed',!i);
 b.onclick=()=>{$('#needs .btn').forEach(o=>{o.classList.toggle('on',o===b);o.setAttribute('aria-pressed',o===b)});form.besoin.value=n};needs.append(b)});
-form.onsubmit=async e=>{e.preventDefault();const out=document.getElementById('status');
-try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form))});if(!r.ok)throw 0;form.reset();out.textContent='Message envoyé, merci.'}
-catch{out.textContent='L’envoi a échoué. Écrivez-moi sur WhatsApp ou à fraolimasy@gmail.com.'}};
+form.onsubmit=async e=>{e.preventDefault();const out=document.getElementById('status');const btn=form.querySelector('button[type=submit],button.btn');if(btn)btn.disabled=true;out.textContent='Envoi en cours…';
+try{const data=Object.fromEntries(new FormData(form).entries());
+const r=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
+if(!r.ok)throw 0;form.reset();form.besoin.value='Création de marque';$('#needs .btn').forEach((o,idx)=>{o.classList.toggle('on',!idx);o.setAttribute('aria-pressed',!idx)});out.textContent='Message envoyé, merci.';}
+catch{out.textContent='L’envoi a échoué. Écrivez-moi directement à fraolimasy@gmail.com.';}
+finally{if(btn)btn.disabled=false;}};
 </script>
 </body>
 </html>
